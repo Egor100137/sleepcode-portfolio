@@ -15,6 +15,7 @@ export async function POST(req: Request) {
   if (!body.title) return NextResponse.json({ error: 'title required' }, { status: 400 });
   const db = readDb();
   db.projects = db.projects || [];
+
   if (body.id) {
     const i = db.projects.findIndex((p: any) => p.id === Number(body.id));
     if (i >= 0) {
@@ -25,19 +26,19 @@ export async function POST(req: Request) {
         category: body.category || '',
         tagline: body.tagline || '',
         description: body.description || '',
-        tags: body.tags || [],
+        tags: Array.isArray(body.tags) ? body.tags : [],
         price_from: Number(body.price_from) || 0,
         duration: body.duration || '',
         demo_url: body.demo_url || '',
-        images: body.images || [],
+        images: Array.isArray(body.images) ? body.images : [],
         featured: !!body.featured,
         published: body.published !== false,
         sort_order: Number(body.sort_order) || 0
       };
     }
   } else {
-    const id = db.nextProjectId || ((db.projects || []).reduce((m: number, p: any) => Math.max(m, p.id), 0) + 1);
-    const number = body.number ? Number(body.number) : ((db.projects || []).reduce((m: number, p: any) => Math.max(m, p.number), 0) + 1);
+    const id = (db.projects.reduce((m: number, p: any) => Math.max(m, Number(p.id) || 0), 0)) + 1;
+    const number = body.number ? Number(body.number) : (db.projects.reduce((m: number, p: any) => Math.max(m, Number(p.number) || 0), 0)) + 1;
     db.projects.push({
       id, number,
       slug: body.slug || `work-${number}`,
@@ -45,17 +46,17 @@ export async function POST(req: Request) {
       category: body.category || '',
       tagline: body.tagline || '',
       description: body.description || '',
-      tags: body.tags || [],
+      tags: Array.isArray(body.tags) ? body.tags : [],
       price_from: Number(body.price_from) || 0,
       duration: body.duration || '',
       demo_url: body.demo_url || '',
-      images: body.images || [],
+      images: Array.isArray(body.images) ? body.images : [],
       featured: !!body.featured,
       published: body.published !== false,
       sort_order: Number(body.sort_order) || 0
     });
-    db.nextProjectId = id + 1;
   }
+
   writeDb(db);
   return NextResponse.json({ ok: true });
 }

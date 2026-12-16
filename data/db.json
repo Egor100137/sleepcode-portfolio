@@ -1,6 +1,5 @@
 {
-  "nextProjectId": 2,
-  "nextReviewId": 2,
+  "nextReviewId": 6,
   "projects": [
     {
       "id": 1,
@@ -9,7 +8,7 @@
       "title": "ФЕН Премиум",
       "category": "Лендинг",
       "tagline": "Салон, который продаёт с первого экрана.",
-      "description": "Лендинг для салона красоты: атмосфера, услуги, запись и аккуратная подача. Сделан без шаблонов.",
+      "description": "Лендинг для салона красоты: атмосфера, услуги, запись и аккуратная подача.",
       "tags": [
         "Лендинг",
         "Запись",
@@ -24,6 +23,57 @@
       "featured": true,
       "published": true,
       "sort_order": 1
+    },
+    {
+      "id": 2,
+      "number": 2,
+      "slug": "vi-auto",
+      "title": "VI AUTO",
+      "category": "Лендинг",
+      "tagline": "Сервис, которому доверяют 5.0",
+      "description": "Автосервис в Иванове: профессиональный ремонт, честные цены, гарантия на все работы, калькулятор стоимости и онлайн-запись.",
+      "tags": [
+        "Автосервис",
+        "Иваново",
+        "Калькулятор",
+        "Гарантия",
+        "Запись"
+      ],
+      "price_from": 5000,
+      "duration": "3 дня",
+      "demo_url": "https://auto-service-ivanovo.vercel.app/",
+      "images": [
+        "/viauto.png"
+      ],
+      "featured": true,
+      "published": true,
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "number": 3,
+      "slug": "narko-ivanovo",
+      "title": "Наркологическая помощь · Иваново",
+      "category": "Лендинг",
+      "tagline": "Анонимный вывод из запоя круглосуточно за 35 минут",
+      "description": "Лендинг для службы наркологической помощи: выезд врача на дом 24/7, понятные этапы работы, прозрачные цены и быстрый вызов в один клик.",
+      "tags": [
+        "Медицина",
+        "Лендинг",
+        "24/7",
+        "Иваново",
+        "Заявки"
+      ],
+      "price_from": 8000,
+      "duration": "3 дня",
+      "demo_url": "",
+      "images": [
+        "/narko.png",
+        "/narko2.png"
+      ],
+      "featured": true,
+      "published": true,
+      "sort_order": 3
     }
   ],
   "reviews": [
@@ -33,15 +83,55 @@
       "author": "Клиент",
       "rating": 5,
       "text": "Сделали сайт быстро и аккуратно. Всё работает.",
-      "status": "approved",
-      "created_at": "2026-12-15T13:44:31.501Z"
+      "status": "pending",
+      "created_at": "2026-12-16T10:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "project_id": 0,
+      "target": "Автоматизация",
+      "author": "tujh ",
+      "rating": 3,
+      "text": "дебил",
+      "status": "rejected",
+      "created_at": "2026-12-16T18:43:42.517Z"
+    },
+    {
+      "id": 3,
+      "project_id": 0,
+      "target": "Автоматизация",
+      "author": "tujh ",
+      "rating": 3,
+      "text": "дебил",
+      "status": "rejected",
+      "created_at": "2026-12-16T18:43:50.160Z"
+    },
+    {
+      "id": 4,
+      "project_id": 0,
+      "target": "Автоматизация",
+      "author": "tujh ",
+      "rating": 3,
+      "text": "дебил",
+      "status": "rejected",
+      "created_at": "2026-12-16T18:43:50.213Z"
+    },
+    {
+      "id": 5,
+      "project_id": 0,
+      "target": "Магазин / каталог",
+      "author": "Артем",
+      "rating": 4,
+      "text": "все найс",
+      "status": "rejected",
+      "created_at": "2026-12-16T18:47:22.596Z"
     }
   ],
   "settings": {
     "promoUntil": "2026-12-31T23:59:59+03:00",
     "links": {
       "telegram": "https://t.me/Sleepcode_ai",
-      "vk": "https://vk.com/sleepcode_ai"
+      "vk": "https://vk.ru/sleepcode_ai"
     },
     "services": [
       {
@@ -129,5 +219,6 @@
         ]
       }
     ]
-  }
+  },
+  "nextProjectId": 4
 }

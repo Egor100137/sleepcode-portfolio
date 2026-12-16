@@ -2,29 +2,25 @@ import fs from 'fs';
 import path from 'path';
 
 const file = path.join(process.cwd(), 'data', 'db.json');
+const REJECT_TTL_MS = 15 * 60 * 1000; // 15 минут
 
 const initial = {
-  nextProjectId: 2,
+  nextProjectId: 3,
   nextReviewId: 2,
   projects: [
     {
       id: 1, number: 1, slug: 'fen-premium', title: 'ФЕН Премиум',
-      category: 'Лендинг',
-      tagline: 'Салон, который продаёт с первого экрана.',
-      description: 'Лендинг для салона красоты: атмосфера, услуги, запись и аккуратная подача. Сделан без шаблонов.',
-      tags: ['Лендинг', 'Запись', 'Премиум'],
-      price_from: 6000, duration: '2 дня',
-      demo_url: 'https://egor100137.github.io/fen_premium/',
-      images: ['/fen.png'],
+      category: 'Лендинг', tagline: 'Салон, который продаёт с первого экрана.',
+      description: 'Лендинг для салона красоты: атмосфера, услуги, запись и аккуратная подача.',
+      tags: ['Лендинг', 'Запись', 'Премиум'], price_from: 6000, duration: '2 дня',
+      demo_url: 'https://egor100137.github.io/fen_premium/', images: ['/fen.png'],
       featured: true, published: true, sort_order: 1
     }
   ],
-  reviews: [
-    { id: 1, project_id: 1, author: 'Клиент', rating: 5, text: 'Сделали сайт быстро и аккуратно. Всё работает.', status: 'approved', created_at: new Date().toISOString() }
-  ],
+  reviews: [],
   settings: {
     promoUntil: '2026-12-31T23:59:59+03:00',
-    links: { telegram: 'https://t.me/Sleepcode_ai', vk: 'https://vk.com/sleepcode_ai' },
+    links: { telegram: 'https://t.me/Sleepcode_ai', vk: 'https://vk.ru/sleepcode_ai' },
     services: [
       { id: 'landing', title: 'Лендинг', price: 5000, note: 'одностраничный сайт' },
       { id: 'multipage', title: 'Многостраничный сайт', price: 12000, note: 'от 3 страниц' },
@@ -44,14 +40,39 @@ const initial = {
 };
 
 export function readDb() {
-  if (!fs.existsSync(file)) {
+  try {
+    if (!fs.existsSync(file)) {
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, JSON.stringify(initial, null, 2), 'utf8');
+      return JSON.parse(JSON.stringify(initial));
+    }
+    const raw = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
+    const db = JSON.parse(raw);
+
+    // Автоудаление отклонённых старше 15 минут
+    if (Array.isArray(db.reviews)) {
+      const now = Date.now();
+      const before = db.reviews.length;
+      db.reviews = db.reviews.filter((r: any) => {
+        if (r.status === 'rejected' && r.rejected_at) {
+          const t = new Date(r.rejected_at).getTime();
+          if (!Number.isNaN(t) && now - t > REJECT_TTL_MS) return false;
+        }
+        return true;
+      });
+      if (db.reviews.length !== before) {
+        fs.writeFileSync(file, JSON.stringify(db, null, 2), 'utf8');
+      }
+    }
+
+    return db;
+  } catch {
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(initial, null, 2));
+    fs.writeFileSync(file, JSON.stringify(initial, null, 2), 'utf8');
     return JSON.parse(JSON.stringify(initial));
   }
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
 export function writeDb(db: any) {
-  fs.writeFileSync(file, JSON.stringify(db, null, 2));
+  fs.writeFileSync(file, JSON.stringify(db, null, 2), 'utf8');
 }
